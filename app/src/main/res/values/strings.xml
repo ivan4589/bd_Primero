@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">bd_Primero</string>
+    <string name="title_registro">Registro de Productos</string>
+    <string name="hint_codigo">Código</string>
+    <string name="hint_descripcion">Descripción</string>
+    <string name="hint_precio">Precio</string>
+    <string name="hint_unidades">Unidades</string>
+    <string name="hint_unidades_envase">Unid. por Envase</string>
+    <string name="hint_linea">Línea</string>
+    <string name="hint_existencia">Existencia</string>
+    <string name="btn_guardar">Guardar</string>
+    <string name="btn_listar">Listar</string>
+    <string name="btn_actualizar">Actualizar</string>
+    <string name="btn_eliminar">Eliminar</string>
+    <string name="hint_buscar">Buscar por código o descripción...</string>
+</resources>

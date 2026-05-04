@@ -23,26 +23,41 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/title_registro"
+                android:text="Registro de Productos"
                 android:textColor="?attr/colorPrimary"
                 android:textSize="28sp"
                 android:textStyle="bold" />
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:hintEnabled="false"
-                app:startIconDrawable="@android:drawable/ic_menu_search">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etBuscar"
-                    android:layout_width="match_parent"
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:hint="@string/hint_buscar"
-                    android:inputType="text" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_weight="1"
+                    app:hintEnabled="false"
+                    app:startIconDrawable="@android:drawable/ic_menu_search">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etBuscar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Buscar por código..."
+                        android:inputType="number" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <Button
+                    android:id="@+id/btnBuscar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="Buscar" />
+            </LinearLayout>
         </LinearLayout>
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -78,7 +93,7 @@
                             android:id="@+id/etCodigo"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:hint="@string/hint_codigo"
+                            android:hint="Código"
                             android:inputType="number" />
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -91,7 +106,7 @@
                             android:id="@+id/etDescripcion"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:hint="@string/hint_descripcion"
+                            android:hint="Descripción"
                             android:inputType="text" />
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -111,7 +126,7 @@
                                 android:id="@+id/etPrecio"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:hint="@string/hint_precio"
+                                android:hint="Precio"
                                 android:inputType="numberDecimal" />
                         </com.google.android.material.textfield.TextInputLayout>
                         <com.google.android.material.textfield.TextInputLayout
@@ -124,7 +139,7 @@
                                 android:id="@+id/etUnidades"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:hint="@string/hint_unidades"
+                                android:hint="Unidades"
                                 android:inputType="text" />
                         </com.google.android.material.textfield.TextInputLayout>
                     </LinearLayout>
@@ -145,7 +160,7 @@
                                 android:id="@+id/etUnidadesEnvase"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:hint="@string/hint_unidades_envase"
+                                android:hint="Unid. Envase"
                                 android:inputType="number" />
                         </com.google.android.material.textfield.TextInputLayout>
                         <com.google.android.material.textfield.TextInputLayout
@@ -158,7 +173,7 @@
                                 android:id="@+id/etExistencia"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:hint="@string/hint_existencia"
+                                android:hint="Existencia"
                                 android:inputType="numberDecimal" />
                         </com.google.android.material.textfield.TextInputLayout>
                     </LinearLayout>
@@ -172,7 +187,7 @@
                             android:id="@+id/etLinea"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:hint="@string/hint_linea"
+                            android:hint="Línea"
                             android:inputType="text" />
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -187,14 +202,14 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginEnd="4dp"
-                            android:text="@string/btn_guardar" />
+                            android:text="Guardar" />
                         <Button
                             android:id="@+id/btnActualizar"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginHorizontal="4dp"
-                            android:text="@string/btn_actualizar" />
+                            android:text="Actualizar" />
                         <Button
                             android:id="@+id/btnEliminar"
                             android:layout_width="0dp"
@@ -202,7 +217,7 @@
                             android:layout_weight="1"
                             android:layout_marginStart="4dp"
                             android:backgroundTint="#E53E3E"
-                            android:text="@string/btn_eliminar" />
+                            android:text="Eliminar" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

@@ -32,7 +32,7 @@ class ProductoAdapter(
         val producto = listaProductos[position]
         holder.tvCodigo.text = "Cód: ${producto.codigo}"
         holder.tvDescripcion.text = producto.descripcion
-        holder.tvPrecio.text = "Precio: $${producto.precio}"
+        holder.tvPrecio.text = "Precio: Bs ${producto.precio}"
         holder.tvLinea.text = producto.linea
         holder.tvExistencia.text = "Stock: ${producto.existencia}"
         holder.tvUnidades.text = "Unid: ${producto.unidades} (Env: ${producto.unidadesEnvase})"

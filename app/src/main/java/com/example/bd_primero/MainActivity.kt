@@ -2,8 +2,6 @@ package com.example.bd_primero
 
 import android.content.ContentValues
 import android.os.Bundle
-import android.text.Editable
-import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -57,13 +55,17 @@ class MainActivity : AppCompatActivity() {
         val btnGuardar = findViewById<Button>(R.id.button)
         val btnActualizar = findViewById<Button>(R.id.btnActualizar)
         val btnEliminar = findViewById<Button>(R.id.btnEliminar)
+        val btnBuscar = findViewById<Button>(R.id.btnBuscar)
         val rvProductos = findViewById<RecyclerView>(R.id.recyclerView)
 
         rvProductos.layoutManager = LinearLayoutManager(this)
         
         adapter = ProductoAdapter(
             listaProductos = emptyList(),
-            onItemClick = { producto -> mostrarDetalleProducto(producto) },
+            onItemClick = { producto -> 
+                llenarCampos(producto)
+                mostrarDetalleProducto(producto) 
+            },
             onEditClick = { producto -> mostrarDialogoEditar(producto) }
         )
         rvProductos.adapter = adapter
@@ -71,21 +73,17 @@ class MainActivity : AppCompatActivity() {
         btnGuardar.setOnClickListener { guardarProducto() }
         btnActualizar.setOnClickListener { actualizarProducto() }
         btnEliminar.setOnClickListener { mostrarConfirmacionEliminar() }
-
-        etBuscar.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                actualizarLista(s.toString())
-            }
-            override fun afterTextChanged(s: Editable?) {}
-        })
+        
+        btnBuscar.setOnClickListener {
+            actualizarLista(etBuscar.text.toString())
+        }
 
         verificarYCargarDatos()
         actualizarLista()
     }
 
     private fun verificarYCargarDatos() {
-        val admin = AdminSQLiteOpenHelper(this, "ventas", null, 5) // Incrementamos a v5 para reiniciar con las nuevas tablas y lógica
+        val admin = AdminSQLiteOpenHelper(this, "ventas", null, 5)
         val db = admin.readableDatabase
         
         val cursorProd = db.rawQuery("select count(*) from productos", null)
@@ -143,7 +141,7 @@ class MainActivity : AppCompatActivity() {
             val reader = BufferedReader(InputStreamReader(assets.open("precios.csv")))
             val admin = AdminSQLiteOpenHelper(this, "ventas", null, 5)
             val db = admin.writableDatabase
-            reader.readLine() // Saltar COD;TIPO;DESDE;PRECIO
+            reader.readLine()
             var line = reader.readLine()
             db.beginTransaction()
             try {
@@ -153,7 +151,6 @@ class MainActivity : AppCompatActivity() {
                         val reg = ContentValues().apply {
                             put("codigo", t[0].trim().toInt())
                             put("tipo", t[1].trim())
-                            // Convertir DD/MM/YYYY a YYYY-MM-DD para SQLite
                             val fechaOriginal = t[2].trim()
                             val partes = fechaOriginal.split("/")
                             if (partes.size == 3) {
@@ -341,17 +338,17 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun actualizarLista(filtro: String = "") {
+        val startTime = System.currentTimeMillis()
         val admin = AdminSQLiteOpenHelper(this, "ventas", null, 5)
         val db = admin.readableDatabase
         val lista = mutableListOf<Producto>()
         
-        // Consulta para obtener el producto y su precio más reciente de la tabla precios
         val sql = """
             SELECT p.codigo, p.descripcion, 
                    COALESCE((SELECT pr.precio FROM precios pr WHERE pr.codigo = p.codigo ORDER BY pr.fecha DESC LIMIT 1), p.precio) as precio_actual,
                    p.unidades, p.unidades_envase, p.linea, p.existencia 
             FROM productos p 
-            WHERE p.codigo LIKE '%$filtro%' OR p.descripcion LIKE '%$filtro%'
+            WHERE p.codigo LIKE '%$filtro%'
             ORDER BY p.created_at DESC
         """.trimIndent()
 
@@ -365,5 +362,8 @@ class MainActivity : AppCompatActivity() {
         fila.close()
         db.close()
         adapter.updateData(lista)
+        
+        val duration = System.currentTimeMillis() - startTime
+        Toast.makeText(this, "Búsqueda finalizada en ${duration}ms", Toast.LENGTH_SHORT).show()
     }
 }
